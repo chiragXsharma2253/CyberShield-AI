@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CyberShield AI — Intelligent Cybersecurity & Threat Analysis</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">🛡️</div>
+        <div>
+          <span class="brand-name">CyberShield <span class="accent">AI</span></span>
+          <span class="brand-sub">Threat Intelligence &amp; Defense Suite</span>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <label class="provider-select-wrap" for="global-provider">
+          <span>AI Engine:</span>
+          <select id="global-provider" aria-label="Select AI Provider">
+            <option value="auto">Auto (Best Available)</option>
+            <option value="gemini">Google Gemini</option>
+            <option value="groq">Groq (Llama 3.3)</option>
+            <option value="openai">OpenAI (GPT-4o-mini)</option>
+          </select>
+        </label>
+
+        <button id="open-api-modal" class="btn-status" type="button">
+          <span id="api-status-dot" class="dot dot-warn"></span>
+          <span id="api-status-text">Checking APIs...</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section class="hero">
+      <div class="hero-text">
+        <span class="badge">Prompt Engineering Final Project</span>
+        <h1>Defend Against Phishing, Weak Credentials &amp; Cyber Threats with <span class="accent">AI</span></h1>
+        <p>
+          CyberShield AI combines deterministic security heuristics, live threat-intelligence APIs
+          (VirusTotal &amp; AbuseIPDB), and multi-provider generative AI (Gemini, Groq, OpenAI)
+          into one unified cybersecurity assistant.
+        </p>
+      </div>
+      <div class="hero-cards">
+        <div class="stat-card">
+          <span class="stat-label">AI Chatbot</span>
+          <strong class="stat-value">Live API</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Threat Modules</span>
+          <strong class="stat-value">5 Tools</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Key Security</span>
+          <strong class="stat-value">.env Protected</strong>
+        </div>
+      </div>
+    </section>
+
+    <nav class="tabs" role="tablist" aria-label="CyberShield Tools">
+      <button class="tab-btn active" data-tab="chat" role="tab" aria-selected="true">💬 AI Security Chatbot</button>
+      <button class="tab-btn" data-tab="url" role="tab" aria-selected="false">🔗 URL Scanner</button>
+      <button class="tab-btn" data-tab="email" role="tab" aria-selected="false">📧 Email / SMS Analyzer</button>
+      <button class="tab-btn" data-tab="password" role="tab" aria-selected="false">🔑 Password Auditor</button>
+      <button class="tab-btn" data-tab="ip" role="tab" aria-selected="false">🌐 IP &amp; Log Inspector</button>
+      <button class="tab-btn" data-tab="docs" role="tab" aria-selected="false">📘 Prompt &amp; Viva Docs</button>
+    </nav>
+
+    <!-- TAB 1: AI CHATBOT -->
+    <section id="tab-chat" class="panel active" role="tabpanel">
+      <div class="panel-header">
+        <div>
+          <h2>CyberShield AI Security Assistant</h2>
+          <p>Ask cybersecurity questions, analyze suspicious messages, or get defensive remediation steps.</p>
+        </div>
+        <button id="clear-chat" class="btn-secondary" type="button">Clear Chat</button>
+      </div>
+
+      <div class="quick-prompts">
+        <button class="chip" type="button" data-prompt="How can I spot a sophisticated phishing email before clicking a link?">Spot phishing emails</button>
+        <button class="chip" type="button" data-prompt="Explain SQL Injection and how parameterized queries prevent it.">SQL Injection defense</button>
+        <button class="chip" type="button" data-prompt="Give me a 5-step incident response checklist if my account password was leaked.">Account breach checklist</button>
+        <button class="chip" type="button" data-prompt="What is MFA fatigue attack and how do organizations defend against it?">MFA fatigue defense</button>
+      </div>
+
+      <div id="chat-messages" class="chat-box" aria-live="polite">
+        <div class="msg msg-ai">
+          <div class="msg-meta">CyberShield AI • System Ready</div>
+          <div class="msg-body">
+            Hello! I am <strong>CyberShield AI</strong>. Ask me any cybersecurity question, paste a suspicious alert, or use the scanners above.
+            If you haven't added an AI API key yet, click <strong>API Status</strong> in the top bar to configure or test your keys.
+          </div>
+        </div>
+      </div>
+
+      <form id="chat-form" class="chat-input-row">
+        <input
+          id="chat-input"
+          type="text"
+          maxlength="4000"
+          placeholder="Ask CyberShield AI about phishing, malware, network security, or best practices..."
+          autocomplete="off"
+          required
+        />
+        <button id="chat-send" class="btn-primary" type="submit">Send</button>
+      </form>
+    </section>
+
+    <!-- TAB 2: URL SCANNER -->
+    <section id="tab-url" class="panel" role="tabpanel">
+      <div class="panel-header">
+        <div>
+          <h2>URL &amp; Phishing Link Scanner</h2>
+          <p>Checks URL structure, homographs, risky TLDs, VirusTotal v3 reputation, and AI threat verdict.</p>
+        </div>
+      </div>
+
+      <form id="url-form" class="inline-form">
+        <input id="url-input" type="text" placeholder="Enter URL to inspect (e.g. http://paypal-verify-login.xyz/account)" required />
+        <button class="btn-primary" type="submit">Scan URL</button>
+      </form>
+
+      <div id="url-result" class="result-area hidden"></div>
+    </section>
+
+    <!-- TAB 3: EMAIL / SMS ANALYZER -->
+    <section id="tab-email" class="panel" role="tabpanel">
+      <div class="panel-header">
+        <div>
+          <h2>Phishing Email &amp; SMS Analyzer</h2>
+          <p>Detects urgency tactics, credential harvesting, embedded links, and social engineering patterns.</p>
+        </div>
+      </div>
+
+      <form id="email-form" class="stack-form">
+        <textarea id="email-input" rows="6" maxlength="4000" placeholder="Paste the suspicious email or SMS message here..." required></textarea>
+        <div class="form-actions">
+          <button class="btn-secondary" type="button" id="load-sample-phish">Load Sample Phishing Email</button>
+          <button class="btn-primary" type="submit">Analyze Message</button>
+        </div>
+      </form>
+
+      <div id="email-result" class="result-area hidden"></div>
+    </section>
+
+    <!-- TAB 4: PASSWORD AUDITOR -->
+    <section id="tab-password" class="panel" role="tabpanel">
+      <div class="panel-header">
+        <div>
+          <h2>Password Strength &amp; Entropy Auditor</h2>
+          <p>Calculates Shannon-style pool entropy, crack-time estimates, and common breach patterns. Passwords are never stored or logged.</p>
+        </div>
+      </div>
+
+      <form id="password-form" class="inline-form">
+        <input id="password-input" type="password" placeholder="Enter a password to audit..." required />
+        <button id="toggle-pw" class="btn-secondary" type="button">Show</button>
+        <button class="btn-primary" type="submit">Audit Password</button>
+      </form>
+
+      <div id="password-result" class="result-area hidden"></div>
+    </section>
+
+    <!-- TAB 5: IP & LOG INSPECTOR -->
+    <section id="tab-ip" class="panel" role="tabpanel">
+      <div class="panel-header">
+        <div>
+          <h2>IP Reputation &amp; Security Log Inspector</h2>
+          <p>Validates IPv4/IPv6 addresses, queries AbuseIPDB v2 (if configured), and provides AI SOC guidance.</p>
+        </div>
+      </div>
+
+      <form id="ip-form" class="stack-form">
+        <input id="ip-input" type="text" placeholder="Enter IP address (e.g. 8.8.8.8 or 185.220.101.1)" required />
+        <textarea id="ip-context" rows="3" maxlength="1000" placeholder="Optional: paste firewall/auth log line (e.g. Failed password for root from 185.220.101.1 port 22 ssh2)"></textarea>
+        <div class="form-actions">
+          <button class="btn-primary" type="submit">Inspect IP &amp; Logs</button>
+        </div>
+      </form>
+
+      <div id="ip-result" class="result-area hidden"></div>
+    </section>
+
+    <!-- TAB 6: PROMPT & VIVA DOCS -->
+    <section id="tab-docs" class="panel" role="tabpanel">
+      <div class="panel-header">
+        <div>
+          <h2>Prompt Engineering &amp; Project Documentation</h2>
+          <p>Built to satisfy all Prompt Engineering Final Project Guidelines (Sections 2.1 – 3.0).</p>
+        </div>
+      </div>
+
+      <div class="docs-grid">
+        <article class="doc-card">
+          <h3>1. Five Parts of a Good Prompt</h3>
+          <ul>
+            <li><strong>Role:</strong> Senior Full-Stack Cybersecurity Engineer &amp; UI Architect.</li>
+            <li><strong>Task:</strong> Build CyberShield AI with 5 security modules and a live AI chatbot.</li>
+            <li><strong>Context:</strong> Third-semester Prompt Engineering project solving phishing &amp; cyber awareness.</li>
+            <li><strong>Constraints:</strong> Python Flask backend, zero hardcoded API keys, `.env` security, graceful error handling.</li>
+            <li><strong>Output Format:</strong> Modular backend services, responsive dashboard, tests, and full documentation.</li>
+          </ul>
+        </article>
+
+        <article class="doc-card">
+          <h3>2. Three AI Tools Used</h3>
+          <ul>
+            <li><strong>Google Gemini:</strong> Initial architecture, 5-part prompt design, and live chatbot reasoning engine.</li>
+            <li><strong>ChatGPT:</strong> Heuristic phishing rule ideation and edge-case test scenario generation.</li>
+            <li><strong>Claude / Cursor:</strong> Frontend accessibility refinement, error-handling review, and code refactoring.</li>
+          </ul>
+        </article>
+
+        <article class="doc-card">
+          <h3>3. API Key Architecture</h3>
+          <ul>
+            <li>Keys are stored in <code>.env</code> (gitignored) and loaded via <code>services/env_loader.py</code>.</li>
+            <li>Supports <code>GEMINI_API_KEY</code>, <code>GROQ_API_KEY</code>, <code>OPENAI_API_KEY</code>, <code>VIRUSTOTAL_API_KEY</code>, and <code>ABUSEIPDB_API_KEY</code>.</li>
+            <li>Use the <strong>API Status</strong> button in the header to test live connections anytime.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- API KEYS & DIAGNOSTICS MODAL -->
+  <div id="api-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="api-modal-title">
+    <div class="modal-backdrop" id="close-api-backdrop"></div>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="api-modal-title">API Keys &amp; Connection Diagnostics</h2>
+        <button id="close-api-modal" class="btn-icon" type="button" aria-label="Close">✕</button>
+      </div>
+      <p class="modal-desc">
+        Keys in your <code>.env</code> file are loaded automatically on the server and never exposed.
+        You can also enter temporary session-only keys below (stored only in your browser tab) and test all connections.
+      </p>
+
+      <div id="env-status-list" class="status-list"></div>
+
+      <form id="session-keys-form" class="stack-form">
+        <div class="key-grid">
+          <label>Gemini API Key <input type="password" id="key-gemini" placeholder="AIza..." autocomplete="off" /></label>
+          <label>Groq API Key <input type="password" id="key-groq" placeholder="gsk_..." autocomplete="off" /></label>
+          <label>OpenAI API Key <input type="password" id="key-openai" placeholder="sk-..." autocomplete="off" /></label>
+          <label>VirusTotal API Key (Optional) <input type="password" id="key-virustotal" placeholder="64-char hex key" autocomplete="off" /></label>
+          <label>AbuseIPDB API Key (Optional) <input type="password" id="key-abuseipdb" placeholder="AbuseIPDB v2 key" autocomplete="off" /></label>
+        </div>
+        <div class="form-actions">
+          <button type="button" id="clear-session-keys" class="btn-secondary">Clear Session Keys</button>
+          <button type="button" id="test-all-keys" class="btn-secondary">Test All Connections</button>
+          <button type="submit" class="btn-primary">Save Session Keys</button>
+        </div>
+      </form>
+
+      <div id="key-test-results" class="test-results hidden"></div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <span>CyberShield AI • Prompt Engineering Final Project • Never commit <code>.env</code> or API keys to GitHub</span>
+    </div>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
